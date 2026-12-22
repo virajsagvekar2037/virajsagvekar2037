@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate snake SVG
+      - name: Generate cosmic snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake.svg?color_snake=%236366F1&color_dots=%23EBEDF0,%23C7D2FE,%23818CF8,%236366F1,%234338CA
+            dist/github-snake-dark.svg?color_snake=%2338BDF8&color_dots=%23161B22,%23312E81,%236366F1,%238B5CF6,%2322D3EE
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
